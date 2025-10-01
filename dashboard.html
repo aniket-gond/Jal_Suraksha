@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JalSuraksha: User Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💧</text></svg>">
+    <style>
+        /* New Dashboard Specific Styles (To be added to style.css) */
+        .dashboard-main {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .kpi-card {
+            padding: 25px;
+            text-align: center;
+            border-left: 5px solid var(--accent-color);
+            background-color: var(--card-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        .kpi-card .value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        .kpi-card .label {
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+        .hub-grid {
+            grid-template-columns: 2fr 1fr;
+        }
+        .tools-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .record-item {
+            position: relative;
+            padding-right: 80px; /* Space for the delete button */
+            border-left: 5px solid transparent;
+        }
+        .record-item:hover {
+            border-left: 5px solid var(--accent-color);
+        }
+        .record-actions {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: color 0.2s;
+            padding: 5px;
+        }
+        .delete-btn:hover {
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <header class="dashboard-header">
+        <h1>👤 User Dashboard</h1>
+        <p>Welcome back, <span id="user-greeting">User</span>! Manage your past analyses.</p>
+        <button id="logout-btn" class="cta-button" style="position: absolute; top: 20px; right: 20px; padding: 8px 15px; font-size: 0.9em;">Log Out</button>
+    </header>
+
+    <main class="dashboard-main">
+        
+        <section class="stats-grid">
+            <div class="kpi-card">
+                <div class="value" id="total-records">0</div>
+                <div class="label">Total Analyses Saved</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value" id="avg-hpi">N/A</div>
+                <div class="label">Average HPI Score (All Records)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value" id="high-risk-samples">0</div>
+                <div class="label">Total High Risk Samples Detected</div>
+            </div>
+        </section>
+
+        <div class="hub-grid">
+            <section class="card tools-card" id="tools-section">
+                <h2 class="card-heading">New Analysis & Tools</h2>
+                <div>
+                    <p class="hint">Upload new data and compute pollution indices.</p>
+                    <div class="nav-button-container">
+                        <a href="data.html" class="cta-button">
+                            <span style="font-size: 1.1em;">📊 Start New Calculation</span>
+                        </a>
+                        <button class="cta-button" style="background-color: #6c757d; color: white;">
+                            <span style="font-size: 1.1em;">🧠 AI Prediction & Forecasting (Coming Soon)</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <h2 class="card-heading" style="margin-top: 50px;">Analytical Summary</h2>
+                <p class="hint">High-level statistics and aggregated metrics based on your data.</p>
+                <div class="summary-box">
+                    <p>Metrics calculated from **<span id="total-samples-calculated">0</span>** total data points.</p>
+                </div>
+            </section>
+
+            <section class="card" id="record-list-section">
+                <h2 class="card-heading">Previous Records</h2>
+                <p class="hint">Click record to view. Use the trash icon to delete.</p>
+                <ul id="previous-records-list">
+                    </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 JalSuraksha Project | Designed for Environmental Monitoring</p>
+    </footer>
+
+    <script src="app-hub.js"></script> 
+    <script>
+        // --- Authentication Check (Must run immediately) ---
+        if (localStorage.getItem('isAuthenticated') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        document.getElementById('user-greeting').textContent = localStorage.getItem('currentUser') || 'User';
+
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            localStorage.removeItem('isAuthenticated');
+            localStorage.removeItem('currentUser');
+            sessionStorage.removeItem('aquaAssessResults');
+            sessionStorage.removeItem('selectedIndices');
+            window.location.href = 'login.html';
+        });
+
+        document.addEventListener('DOMContentLoaded', loadPreviousRecords); // loadPreviousRecords is defined in app-hub.js
+    </script>
+</body>
+</html>

@@ -1,0 +1,1142 @@
+/* ======================================= */
+/* 1. GLOBAL STYLING & COLOR PALETTE */
+/* ======================================= */
+
+:root {
+    --primary-color: #004d66;       /* Dark Teal/Navy for main headers */
+    --accent-color: #00bcd4;        /* Cyan/Aqua for buttons and highlights */
+    --background-color: #f7f9fa;    /* Very light gray/off-white */
+    --card-color: #ffffff;          /* Pure white cards */
+    --text-color: #34495e;          /* Dark bluish-gray for body text */
+    --font-stack: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --border-radius-lg: 15px;
+    --border-radius-sm: 8px;
+    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Base and Typography */
+body {
+    font-family: var(--font-stack);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* General Headings (Used on all internal pages) */
+h2 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-color);
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* General Button Styling (Applies to all pages) */
+.cta-button {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 15px 40px;
+    border-radius: var(--border-radius-sm);
+    font-size: 1.2em;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+.cta-button:hover {
+    background-color: #0097a7;
+}
+
+/* Card Styling */
+.card {
+    background: var(--card-color);
+    padding: 30px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #e1e4e8;
+}
+
+/* ======================================= */
+/* 2. HOME PAGE SPECIFIC STYLING */
+/* ======================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: var(--card-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.navbar .logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+.navbar .nav-button {
+    padding: 10px 20px; /* Smaller button for navbar */
+    font-size: 1em;
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 120px 50px;
+    text-align: center;
+    /* Creates a slightly dynamic bottom edge */
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); 
+    margin-bottom: 50px;
+}
+.hero-section h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+.hero-section p {
+    font-size: 1.5em;
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+/* Features Grid */
+.section-heading {
+    text-align: center;
+    font-size: 2.2em;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    border-bottom: none;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 0 50px;
+    margin-bottom: 80px;
+}
+.feature-card {
+    text-align: center;
+    border-radius: var(--border-radius-lg);
+    padding: 40px 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background-color: var(--card-color);
+    box-shadow: var(--shadow-soft);
+    border: none;
+}
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+.feature-card .icon {
+    font-size: 3em;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    display: block;
+}
+.feature-card h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-weight: 700;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #ddd;
+    background-color: var(--card-color);
+    color: #6c757d;
+}
+
+/* ======================================= */
+/* 3. Placeholder for other page styles... */
+/* ======================================= */
+/* (The rest of your existing input, results, and modal styling goes here) */
+/* Add this to your style.css */
+.error-message {
+    /* (existing red error style) */
+    background-color: #ffe0e6;
+    color: #cc0033;
+}
+.success-message {
+    background-color: #e6ffe6; /* Light Green */
+    color: #009933; /* Dark Green */
+    font-weight: bold;
+}
+
+/* ======================================= */
+/* 1. GLOBAL STYLING & COLOR PALETTE */
+/* ======================================= */
+
+:root {
+    --primary-color: #004d66;       /* Dark Teal/Navy for main headers (JalSuraksha Theme) */
+    --accent-color: #00bcd4;        /* Cyan/Aqua for buttons and highlights */
+    --background-color: #f7f9fa;    /* Very light gray/off-white */
+    --card-color: #ffffff;          /* Pure white cards */
+    --text-color: #34495e;          /* Dark bluish-gray for body text */
+    --font-stack: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --border-radius-lg: 15px;
+    --border-radius-sm: 8px;
+    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Base and Typography */
+body {
+    font-family: var(--font-stack);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Headers for Internal Pages (Input, Results, Dashboard) */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* General Headings */
+h2 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-color);
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.hint {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin-top: -15px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* General Button Styling */
+.cta-button {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 14px 30px;
+    border-radius: var(--border-radius-sm);
+    font-size: 1.1em;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.1s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+.cta-button:hover {
+    background-color: #0097a7;
+    transform: translateY(-1px);
+}
+
+/* Back Button Styling */
+.back-button {
+    background-color: #6c757d;
+    color: white;
+    padding: 10px 20px;
+    border-radius: var(--border-radius-sm);
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1em;
+    margin-bottom: 20px;
+}
+.back-button:hover {
+    background-color: #5a6268;
+}
+
+/* Card and Main Layouts */
+main {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+.card {
+    background: var(--card-color);
+    padding: 30px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #e1e4e8;
+}
+
+/* ======================================= */
+/* 2. HOME PAGE (LANDING) STYLES */
+/* ======================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: var(--card-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.navbar .logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+.hero-section {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 120px 50px;
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); 
+    margin-bottom: 50px;
+}
+.hero-section h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+.hero-section p {
+    font-size: 1.5em;
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 0 50px;
+    margin-bottom: 80px;
+}
+.section-heading {
+    text-align: center;
+    font-size: 2.2em;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    border-bottom: none;
+}
+.feature-card {
+    text-align: center;
+    border: none;
+}
+.feature-card .icon {
+    font-size: 3em;
+    color: var(--accent-color);
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #ddd;
+    background-color: var(--card-color);
+    color: #6c757d;
+}
+
+/* ======================================= */
+/* 3. LOGIN/AUTH PAGE STYLES */
+/* ======================================= */
+.login-body {
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+.login-card {
+    max-width: 450px;
+    padding: 40px;
+}
+.input-group input {
+    width: 100%;
+    padding: 12px;
+}
+.switch-form-link {
+    margin-top: 15px;
+    color: var(--accent-color);
+    cursor: pointer;
+    text-decoration: underline;
+}
+.error-message {
+    background-color: #ffe0e6;
+    color: #cc0033;
+    padding: 10px;
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+    font-weight: 500;
+}
+.success-message {
+    background-color: #e6ffe6; 
+    color: #009933;
+    font-weight: bold;
+}
+
+
+/* ======================================= */
+/* 4. DASHBOARD PAGE STYLES */
+/* ======================================= */
+.hub-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+.record-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 15px;
+    margin-bottom: 10px;
+    border: 1px solid #e9ecef; 
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    background-color: var(--card-color);
+}
+.record-item:hover {
+    background-color: #e0f7fa;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+.record-title {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+.record-date {
+    font-size: 0.85em;
+    color: #6c757d;
+}
+.nav-button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+.tools-card {
+    min-height: 500px;
+}
+
+/* ======================================= */
+/* 5. INPUT FORM (INDEX.HTML) STYLES */
+/* ======================================= */
+.input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+/* File Input Redesign */
+.upload-box input[type="file"] { display: none; }
+.custom-file-upload {
+    display: block;
+    cursor: pointer;
+    background-color: #e0f7fa; 
+    color: var(--primary-color);
+    padding: 30px;
+    border: 3px dashed var(--accent-color);
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+.custom-file-upload:hover { background-color: #b2ebf2; border-color: #0097a7; }
+#file-name-display {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: #00838f;
+    font-style: italic;
+    font-weight: 400;
+}
+
+
+/* ======================================= */
+/* 6. RESULTS PAGE STYLES */
+/* ======================================= */
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+#mapid {
+    height: 550px; 
+    margin-top: 10px;
+}
+.charts-container {
+    padding: 20px; 
+}
+.chart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 270px; 
+    min-height: 270px;
+    margin-bottom: 15px; 
+}
+.chart-wrapper > div {
+    max-width: 380px; 
+    width: 100%;
+    height: 100%; 
+}
+.chart-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: center;
+    margin: 5px 0 10px 0; 
+    padding: 0;
+}
+/* CF Value color coding */
+.cf-low { background-color: #e6ffe6; color: #009933; }
+.cf-moderate { background-color: #fffacd; color: #b8860b; }
+.cf-significant { background-color: #ffdab9; color: #d2691e; }
+.cf-high { background-color: #ffcccb; color: #cc0033; font-weight: bold; }
+
+/* MODAL STYLING */
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.6); 
+}
+.modal-content {
+    padding: 20px; border-radius: var(--border-radius-lg); position: relative; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.close-button {
+    color: #aaa; float: right; font-size: 36px; font-weight: bold; cursor: pointer; line-height: 20px; padding: 5px; transition: color 0.2s;
+}
+.close-button:hover,
+.close-button:focus { color: var(--primary-color); }
+
+/* ======================================= */
+/* 5. INPUT FORM SPECIFIC FIXES */
+/* ======================================= */
+
+/* --- FIX 1: Ensure all <button> elements inherit the CTA style --- */
+button {
+    /* Inherit CTA button styles for the calculate button */
+    background-color: var(--accent-color);
+    color: white;
+    padding: 14px 30px;
+    border-radius: var(--border-radius-sm);
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+    border: none; /* Ensure no default border */
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0097a7;
+    transform: translateY(-1px);
+}
+/* ---------------------------------------------------------------- */
+
+/* --- FIX 2: Refined Input Row Aesthetics --- */
+/* Target the input fields inside the rows to look better */
+.input-row input[type="number"] {
+    width: 120px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius-sm);
+    text-align: right;
+    font-size: 1em;
+    transition: border-color 0.2s;
+}
+
+.input-row input[type="number"]:focus {
+    border-color: var(--accent-color);
+    outline: none;
+    box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+/* Ensure the checkbox section looks aligned */
+.input-group h3 {
+    margin-bottom: 10px;
+}
+.input-row label {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Space between checkbox and text */
+}
+
+/* Input page margins */
+main {
+    padding-bottom: 50px;
+}
+/* ======================================= */
+/* 1. MODERN & PROFESSIONAL STYLING (AQUAASSESS) */
+/* ======================================= */
+
+:root {
+    --primary-color: #004d66;       /* Dark Teal/Navy for main headers */
+    --accent-color: #00bcd4;        /* Cyan/Aqua for buttons and highlights */
+    --background-color: #f7f9fa;    /* Very light gray/off-white */
+    --card-color: #ffffff;          /* Pure white cards */
+    --text-color: #34495e;          /* Dark bluish-gray for body text */
+    --font-stack: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --border-radius-lg: 15px;
+    --border-radius-sm: 8px;
+    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Base and Typography */
+body {
+    font-family: var(--font-stack);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+h2 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-color);
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+h3 {
+    color: var(--text-color);
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.hint {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin-top: -15px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* ======================================= */
+/* 2. CARD & SECTION STYLING */
+/* ======================================= */
+
+.card {
+    background: var(--card-color);
+    padding: 30px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    border: 1px solid #e1e4e8;
+}
+
+.card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Input Group Styling */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.input-row label {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.input-row input[type="number"] {
+    width: 120px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius-sm);
+    text-align: right;
+    font-size: 1em;
+}
+
+/* ======================================= */
+/* 3. UPLOAD INPUT REDESIGN FIX (Aesthetic) */
+/* ======================================= */
+
+.upload-box {
+    padding: 30px 30px 10px; /* Adjust padding for custom element */
+}
+.upload-box h2 {
+    margin-top: 0;
+}
+
+/* Hide the actual ugly file input */
+.upload-box input[type="file"] {
+    display: none; /* Crucial: Hides the default browser input */
+}
+
+.custom-file-upload {
+    display: block;
+    cursor: pointer;
+    background-color: #e0f7fa; /* Very light aqua background */
+    color: var(--primary-color);
+    padding: 30px;
+    border: 3px dashed var(--accent-color);
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+    transition: background-color 0.3s, border-color 0.3s;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.custom-file-upload:hover {
+    background-color: #b2ebf2;
+    border-color: #0097a7;
+}
+
+/* Display the selected file name */
+#file-name-display {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: #00838f;
+    font-style: italic;
+    font-weight: 400;
+}
+
+
+/* ======================================= */
+/* 4. BUTTONS & UTILITIES */
+/* ======================================= */
+
+button, .nav-button, .back-button {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 6px rgba(0, 188, 212, 0.3);
+}
+
+button:hover, .nav-button:hover, .back-button:hover {
+    background-color: #0097a7;
+    transform: translateY(-1px);
+}
+
+.error-message {
+    background-color: #ffe0e6;
+    color: #cc0033;
+    padding: 10px;
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+    font-weight: 500;
+    margin-top: 20px;
+}
+
+/* ======================================= */
+/* 5. RESULTS PAGE LAYOUT & VISUALS FIXES */
+/* ======================================= */
+
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.map-container, .charts-container {
+    padding: 30px; /* Increased padding for breathing room */
+}
+
+#mapid {
+    height: 550px; 
+    border-radius: var(--border-radius-sm);
+    border: 1px solid #ccc;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
+}
+
+/* Fix: Center chart content using flexbox */
+.chart-wrapper {
+    display: flex;
+    justify-content: center; /* Centers the canvas horizontally */
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.chart-wrapper > div {
+    max-width: 350px; /* Keep charts proportional */
+    width: 100%;
+    height: auto;
+}
+
+/* Table Styling */
+#results-table, #cf-table { /* Apply to both tables */
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    border-radius: var(--border-radius-sm);
+    overflow: hidden; 
+}
+
+#results-table th, #results-table td, #cf-table th, #cf-table td {
+    padding: 15px;
+    text-align: left;
+}
+
+#results-table thead th, #cf-table thead th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+#results-table tbody tr, #cf-table tbody tr {
+    background-color: #fdfdfd;
+    transition: background-color 0.2s;
+}
+
+#results-table tbody tr:nth-child(even), #cf-table tbody tr:nth-child(even) {
+    background-color: #f4f7f9;
+}
+
+#results-table tbody tr:hover, #cf-table tbody tr:hover {
+    background-color: #e8f5e9;
+}
+
+/* Categorization Colors (Aesthetic) */
+.category-High { background-color: #ffe0e0; color: #cc0033; font-weight: bold; } 
+.category-Medium { background-color: #fff9e0; color: #ff9900; } 
+.category-Low { background-color: #e6ffe6; color: #009933; } 
+.category-NA { background-color: #f1f3f5; color: #6c757d; }
+
+/* NEW: CF Table Specific Styling */
+.cf-table-container {
+    margin-top: 40px; /* Give space between main grid and CF table */
+}
+
+/* CF Value color coding */
+.cf-low { background-color: #e6ffe6; color: #009933; } /* Green: CF < 1 (No/Low Contam) */
+.cf-moderate { background-color: #fffacd; color: #b8860b; } /* Khaki: 1 < CF <= 3 (Moderate) */
+.cf-significant { background-color: #ffdab9; color: #d2691e; } /* Peach: 3 < CF <= 6 (Significant) */
+.cf-high { background-color: #ffcccb; color: #cc0033; font-weight: bold; } /* Red: CF > 6 (High/Very High) */
+
+/* Ensure the following styles are present in your style.css */
+.charts-container h3 {
+    text-align: center; 
+    color: var(--primary-color); /* Use dark primary color for clear titles */
+    font-size: 1.3em;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.chart-wrapper {
+    /* Critical for centering the charts */
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    margin-bottom: 30px; 
+}
+/* ... rest of existing CSS ... */
+/* ... existing CSS ... */
+
+/* Fix: Apply a defined height to the container to stop infinite vertical expansion */
+.chart-wrapper {
+    /* Existing flex properties */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    
+    /* === CRITICAL FIXES BELOW === */
+    height: 350px; /* Set a fixed height for the entire wrapper */
+    min-height: 350px; /* Ensure it never shrinks too much */
+}
+
+.chart-wrapper > div {
+    /* The inner div should manage the chart's aspect ratio within the fixed height */
+    max-width: 350px; 
+    width: 100%;
+    
+    /* Ensure the chart canvas itself is allowed to fill the height */
+    height: 100%; 
+}
+
+/* Ensure the canvas element itself is responsive within its parent */
+#riskDistributionChart, 
+#metalContributionChart, 
+#multiIndexScatterChart {
+    /* This rule is crucial for Chart.js in a flex/grid setup */
+    max-height: 100%; 
+}
+/* ... existing CSS ... */
+
+/* 5. RESULTS PAGE LAYOUT & VISUALS FIXES */
+
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* Ensure the Map container and Charts container stretch to be visually equal */
+.map-container, .charts-container {
+    padding: 30px;
+    /* We keep the height implicit here but ensure the internal wrappers define size */
+}
+
+/* The Critical Fix for Chart Overlap: Adjusting Chart Wrapper Height */
+.chart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    
+    /* FIX: Define a consistent, proportional height for each chart wrapper */
+    height: 300px; /* Adjusted height (was 350px, which is too tall for three in a standard view) */
+    min-height: 300px; 
+}
+
+.chart-wrapper > div {
+    /* Ensures the inner canvas takes up the full width within the fixed height */
+    max-width: 350px; 
+    width: 100%;
+    height: 100%; 
+}
+
+/* ... rest of existing CSS ... */
+/* Update these styles in your style.css file */
+
+/* 1. Ensure the right column charts container has top padding */
+.charts-container {
+    padding: 30px; 
+}
+
+/* 2. Fix: Reduce the fixed height for each chart wrapper */
+.chart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* CRITICAL FIX: Reduce height from 300px to 270px */
+    height: 270px; 
+    min-height: 270px;
+    
+    /* Reduce bottom margin slightly */
+    margin-bottom: 20px; 
+}
+
+/* 3. Ensure chart titles have enough space but don't cause extra padding */
+.charts-container h3 {
+    text-align: center;
+    font-size: 1.2em; /* Slightly smaller title font */
+    margin-bottom: 10px; /* Reduced margin */
+}
+
+/* 4. Ensure the titles of the charts don't overlap the chart above it */
+.charts-container {
+    padding-top: 10px; /* Give a little extra padding at the top */
+}
+
+/* Ensure the total height of the three charts (3 * 270px) plus margins 
+   is less than the map height (550px) + the card padding. 
+   3 * 270px (charts) + 3 * 20px (margins/headers) ≈ 870px. 
+   The grid columns will now correctly adjust to the necessary height,
+   with the map stretching to meet the taller chart column.
+*/
+/* Update these styles in your style.css file */
+
+/* Ensure the total height of the three stacked elements is manageable */
+.charts-container {
+    /* REMOVE padding from the main chart card to gain vertical space */
+    padding: 20px; /* Reduced from 30px to 20px for margin gain */
+}
+
+/* 2. Fix: Aggressively reduce the fixed height for each chart wrapper */
+.chart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* CRITICAL FIX: Further reduce height and margin */
+    height: 250px; /* NEW HEIGHT: Reduced from 270px to 250px */
+    min-height: 250px;
+    
+    /* Reduce bottom margin */
+    margin-bottom: 15px; /* Reduced from 20px */
+}
+
+.chart-wrapper > div {
+    /* Ensures the inner canvas takes up the full width within the fixed height */
+    max-width: 380px; /* Slight increase in max-width is okay */
+    width: 100%;
+    height: 100%; 
+}
+
+/* Ensure chart titles are tight */
+.charts-container h3 {
+    text-align: center;
+    font-size: 1.2em; 
+    margin-bottom: 5px; /* Minimal margin */
+}
+
+/* Ensure the total required height (3 * 250 + margins) is manageable. */
+/* Total estimated height: 3 * 250 (charts) + 3 * 15 (margins) + headers ≈ 800px.
+   The Map will stretch its column to match this height. */
+   /* Final CSS Fix for Overlap */
+.chart-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: center;
+    margin: 5px 0 10px 0; /* Minimal top/bottom margin */
+    padding: 0;
+}
+
+/* Also, ensure your chart-wrapper height is still compact (e.g., 270px) */
+/* .chart-wrapper { height: 270px; min-height: 270px; margin-bottom: 15px; } */
+/* ======================================= */
+/* 6. MODAL STYLING (HPI VS NPI OPTION) */
+/* ======================================= */
+
+/* The Modal (background) */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6); /* Black w/ opacity */
+}
+
+/* Modal Content/Box */
+.modal-content {
+    padding: 20px;
+    border-radius: var(--border-radius-lg);
+    position: relative;
+}
+
+/* The Close Button */
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 20px;
+    padding: 5px;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--primary-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+/* --- BUTTON AESTHETIC FIX (Near end of file) --- */
+
+/* Override the manual style on the button to match theme */
+#openComparisonModal {
+    background-color: var(--accent-color) !important; /* Teal/Aqua color */
+    color: white !important;
+    font-size: 1.15em !important; /* Slightly larger text */
+    padding: 12px 35px !important; /* More padding */
+    border-radius: var(--border-radius-lg) !important; /* Larger rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.4); /* Enhanced shadow */
+}
+
+#openComparisonModal:hover {
+    background-color: #0097a7 !important; /* Darker teal on hover */
+}
+
+/* --- CHART TITLE SPACING FIX --- */
+
+/* Ensure the chart title (which is a <p class="chart-title">) has more top margin
+   to pull it down and away from the chart above it. */
+.chart-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: center;
+    
+    /* CRITICAL FIX: Increase top margin to push title down */
+    margin: 25px 0 10px 0; /* Increased margin-top from 5px to 25px */
+    padding: 0;
+}
+/* ======================================= */
+/* 7. PRINT MEDIA QUERY FIX (NEW PDF METHOD) */
+/* ======================================= */
+
+@media print {
+    /* 1. Hide ALL unnecessary navigation and UI elements */
+    .navbar, header, footer, .back-button, 
+    .cta-button, .results-grid, 
+    #openComparisonModal, #reportModal .close-button, 
+    #exportReportPdf {
+        display: none !important;
+    }
+
+    /* 2. Style the report content container */
+    #reportModal {
+        display: block !important; /* Show the report content */
+        position: static; /* Position normally */
+        background-color: white !important;
+    }
+    
+    #reportModal .modal-content {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    /* 3. Ensure the AI report content is clean and full width */
+    #aiReportContent {
+        padding: 0 !important;
+        border: none !important;
+        background-color: white !important;
+    }
+}

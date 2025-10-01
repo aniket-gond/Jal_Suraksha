@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JalSuraksha: Login / Sign-Up</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💧</text></svg>">
+    <style>
+        /* Specific Styles for Login Layout */
+        .login-body {
+            background-color: var(--background-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .login-card {
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: var(--border-radius-sm);
+            box-sizing: border-box; /* Crucial for padding/width calculation */
+        }
+        .login-card button {
+            width: 100%;
+            padding: 15px 0;
+            font-size: 1.1em;
+            margin-top: 25px;
+        }
+        .switch-form-link {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: var(--accent-color);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .error-message {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body class="login-body">
+
+    <header style="width: 100%; padding: 20px 0; position: absolute; top: 0;">
+        <nav class="navbar" style="box-shadow: none; padding: 0 40px;">
+            <a href="home.html" class="logo">💧 JalSuraksha</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="card login-card">
+            <h2 id="form-title">User Login</h2>
+            <p class="hint" id="form-hint">Use: user@example.com / password123</p>
+            
+            <form id="auth-form">
+                <div class="input-group" id="name-group" style="display:none;">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label for="username">Email:</label>
+                    <input type="email" id="username" placeholder="name@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <button type="submit" id="auth-button">Log In</button>
+                <p id="login-message" class="error-message" style="display: none;"></p>
+            </form>
+            
+            <a class="switch-form-link" id="switch-link">New User? Switch to Sign Up</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 JalSuraksha Project | Designed for Environmental Monitoring</p>
+    </footer>
+
+    <script>
+        // Check if user is already logged in
+        if (localStorage.getItem('isAuthenticated') === 'true') {
+            window.location.href = 'dashboard.html';
+        }
+
+        const authForm = document.getElementById('auth-form');
+        const authButton = document.getElementById('auth-button');
+        const formTitle = document.getElementById('form-title');
+        const nameGroup = document.getElementById('name-group');
+        const switchLink = document.getElementById('switch-link');
+        const loginMessage = document.getElementById('login-message');
+        
+        let isLoginMode = true; // State tracker
+
+        // --- Simulated User Data Storage (for Sign Up) ---
+        // In a real app, this would be server-side storage (database).
+        const USERS = { 'user@example.com': 'password123' };
+
+        function toggleFormMode() {
+            isLoginMode = !isLoginMode;
+            if (isLoginMode) {
+                formTitle.textContent = 'User Login';
+                authButton.textContent = 'Log In';
+                switchLink.textContent = 'New User? Switch to Sign Up';
+                nameGroup.style.display = 'none';
+            } else {
+                formTitle.textContent = 'Create Account';
+                authButton.textContent = 'Sign Up';
+                switchLink.textContent = 'Already have an account? Log In';
+                nameGroup.style.display = 'flex';
+            }
+            loginMessage.style.display = 'none';
+        }
+
+        switchLink.addEventListener('click', toggleFormMode);
+
+        authForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const name = document.getElementById('name').value;
+            loginMessage.style.display = 'none';
+            loginMessage.className = 'error-message';
+
+            if (isLoginMode) {
+                // --- LOGIN LOGIC ---
+                if (USERS[username] && USERS[username] === password) {
+                    localStorage.setItem('isAuthenticated', 'true');
+                    localStorage.setItem('currentUser', username);
+                    window.location.href = 'dashboard.html';
+                } else {
+                    loginMessage.textContent = 'Invalid email or password.';
+                    loginMessage.style.display = 'block';
+                }
+            } else {
+                // --- SIGN UP LOGIC ---
+                if (USERS[username]) {
+                    loginMessage.textContent = 'This email is already registered.';
+                    loginMessage.style.display = 'block';
+                } else if (!name) {
+                    loginMessage.textContent = 'Please enter your full name.';
+                    loginMessage.style.display = 'block';
+                } else if (password.length < 6) {
+                    loginMessage.textContent = 'Password must be at least 6 characters.';
+                    loginMessage.style.display = 'block';
+                } else {
+                    USERS[username] = password; // Simulate saving new user
+                    localStorage.setItem('isAuthenticated', 'true');
+                    localStorage.setItem('currentUser', username);
+                    loginMessage.textContent = 'Registration successful! Redirecting...';
+                    loginMessage.className = 'error-message success-message'; // Add a success class for styling
+                    window.location.href = 'dashboard.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
